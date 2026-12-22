@@ -36,7 +36,7 @@ bash packages/package.sh --deb
 #
 # Sign packages
 #
-rpm --define "_gpg_name ${gpg_key}" --addsign packages/*.rpm
+rpmsign --addsign --rpmv4 --key-id ${gpg_key} packages/*.rpm
 dpkg-sig -k ${gpg_key} --sign builder packages/*.deb
 
 
